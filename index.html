@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>khoa.ipynb</title>
+<meta name="description" content="Đào Tiến Khoa — Data Science at HCMUT. Machine learning, quantitative finance and AI systems, written as a runnable notebook.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F77B4'/><text x='16' y='22' font-family='monospace' font-size='16' text-anchor='middle' fill='white'>[ ]</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F5; --cell:#FFFFFF; --ink:#14213D; --muted:#5B6575; --rule:#D5DCE3;
+  --blue:#1F77B4; --orange:#FF7F0E; --green:#2CA02C; --red:#D62728;
+  --code-bg:#F7F9FB; --kw:#7A3EA8; --str:#2C7A3F; --num:#B4500B; --com:#8A94A3;
+  --serif:"Source Serif 4", "Noto Serif", "Times New Roman", serif; --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1722; --cell:#16202D; --ink:#E4EAF1; --muted:#97A3B4; --rule:#263445;
+    --code-bg:#121B26; --kw:#C79BF0; --str:#8BD49B; --num:#F2A65A; --com:#6F7C8E; --blue:#5AA9E6;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1722; --cell:#16202D; --ink:#E4EAF1; --muted:#97A3B4; --rule:#263445;
+  --code-bg:#121B26; --kw:#C79BF0; --str:#8BD49B; --num:#F2A65A; --com:#6F7C8E; --blue:#5AA9E6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:3px}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:var(--cell);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:14px}
+.file{font-weight:600}
+.file span{color:var(--muted);font-weight:400}
+.spacer{flex:1}
+.kernel{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);transition:background .2s}
+.busy .dot{background:var(--muted)}
+button{font:inherit;cursor:pointer}
+.run-all{font-family:var(--mono);font-size:14px;background:var(--blue);color:#fff;border:0;border-radius:4px;padding:7px 14px}
+.run-all:disabled{opacity:.55;cursor:progress}
+
+/* notebook */
+main{max-width:900px;margin:0 auto;padding:28px 16px 80px}
+.cell{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:10px;margin-bottom:18px}
+.prompt{font-family:var(--mono);font-size:13px;color:var(--blue);text-align:right;padding-top:12px;white-space:nowrap}
+.prompt.out{color:var(--red)}
+.input{position:relative;background:var(--code-bg);border:1px solid var(--rule);border-left:3px solid var(--blue);border-radius:4px}
+pre{margin:0;padding:11px 44px 11px 14px;font-family:var(--mono);font-size:14px;line-height:1.55;overflow-x:auto;color:var(--ink)}
+.k{color:var(--kw)} .s{color:var(--str)} .n{color:var(--num)} .c{color:var(--com);font-style:italic}
+.run{position:absolute;top:7px;right:7px;width:28px;height:28px;border:1px solid var(--rule);background:var(--cell);border-radius:4px;color:var(--blue);display:grid;place-items:center;padding:0}
+.run svg{width:12px;height:12px}
+.output{grid-column:2;padding:12px 2px 0;min-height:8px}
+.output.hidden{visibility:hidden}
+.prompt.out.hidden{visibility:hidden}
+.out-row{display:contents}
+
+/* markdown cells */
+.md{grid-column:2;padding:6px 2px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em}
+.md p{margin:0 0 10px;max-width:68ch}
+.lede{font-size:21px;color:var(--muted)}
+
+/* repr outputs */
+.repr{font-family:var(--mono);font-size:14px;line-height:1.7;white-space:pre-wrap;margin:0;padding:0}
+.awards{margin:12px 0 0;padding:0;list-style:none;font-family:var(--serif)}
+.awards li{padding:6px 0 6px 14px;border-left:3px solid var(--orange);margin-bottom:6px;background:var(--cell)}
+
+/* dataframe */
+.df-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--cell)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
+thead th{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:var(--code-bg)}
+tbody th{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
+tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:color-mix(in srgb,var(--code-bg) 60%,transparent)}
+td.proj a{font-weight:600}
+td.res{min-width:200px}
+.df-shape{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px}
+
+/* figure */
+figure{margin:0;background:var(--cell);border:1px solid var(--rule);border-radius:4px;padding:14px 12px 8px}
+figure svg{width:100%;height:auto;display:block}
+#chart .lbl{fill:var(--ink)} #chart .mut{fill:var(--muted)} #chart .grid{stroke:var(--rule)} #chart .ax{stroke:var(--ink)} #chart .barr{fill:var(--blue)}
+figcaption{font-family:var(--mono);font-size:13px;color:var(--muted);padding:4px 4px 0}
+
+footer{max-width:900px;margin:0 auto;padding:0 16px 40px 114px;color:var(--muted);font-size:15px}
+
+/* running animation */
+.output.running{opacity:.35}
+@media (prefers-reduced-motion: reduce){ .dot{transition:none} }
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .cell{grid-template-columns:minmax(0,1fr)}
+  .prompt{text-align:left;padding:0 0 4px}
+  .output,.md{grid-column:1}
+  .out-row .prompt.out{display:none}
+  footer{padding-left:16px}
+  .kernel .label,.file span,.run-all .long{display:none}
+  .bar-in{gap:10px}
+}
+@media (min-width:641px){ .run-all .short{display:none} }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="file">khoa.ipynb <span>· last run 2026-11-30</span></div>
+    <div class="spacer"></div>
+    <div class="kernel" id="kernel" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="label" id="kstate">Python 3 (khoa) idle</span></div>
+    <button class="run-all" id="runAll" type="button"><span class="long">Restart &amp; run all</span><span class="short">Run all</span></button>
+  </div>
+</header>
+
+<main id="nb">
+
+  <!-- markdown -->
+  <section class="cell">
+    <div class="md">
+      <h1>Đào Tiến Khoa</h1>
+      <p class="lede">Data Science student at HCMUT. I build machine learning, quantitative finance and AI systems end to end, from raw data to a working product.</p>
+      <p>This page is a notebook. Every output below comes from a cell you can run again. Press <strong>Restart &amp; run all</strong> or the play button on any cell.</p>
+    </div>
+  </section>
+
+  <!-- 1 profile -->
+  <section class="cell" data-cell>
+    <div class="prompt" data-in>In&nbsp;[1]:</div>
+    <div class="input">
+<pre><code><span class="k">from</span> khoa <span class="k">import</span> Student
+
+me = Student.load(<span class="s">"Tienkhoaa2908"</span>)
+me</code></pre>
+      <button class="run" type="button" aria-label="Run cell 1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="out-row"><div class="prompt out" data-out>Out[1]:</div><div class="output" data-output>
+<pre class="repr">Student(
+    name     = <span class="s">"Đào Tiến Khoa"</span>,
+    school   = <span class="s">"Ho Chi Minh City University of Technology (HCMUT)"</span>,
+    major    = <span class="s">"Data Science"</span>,
+    year     = <span class="n">2</span>,
+    gpa      = <span class="n">3.7</span>,  <span class="c"># first year, out of 4.0</span>
+    focus    = [<span class="s">"machine learning"</span>, <span class="s">"quantitative finance"</span>, <span class="s">"AI systems"</span>],
+    open_to  = [<span class="s">"internships"</span>, <span class="s">"research collaborations"</span>],
+)</pre>
+    </div></div>
+  </section>
+
+  <!-- 2 awards -->
+  <section class="cell" data-cell>
+    <div class="prompt" data-in>In&nbsp;[2]:</div>
+    <div class="input">
+<pre><code><span class="k">for</span> award <span class="k">in</span> me.awards:
+    <span class="k">print</span>(award)</code></pre>
+      <button class="run" type="button" aria-label="Run cell 2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="out-row"><div class="prompt out" aria-hidden="true"></div><div class="output" data-output>
+      <ul class="awards">
+        <li><strong>1st Prize, VNG Track</strong> and <strong>3rd Place Overall</strong> at MLAI Hackathon 2026, out of nearly 200 teams</li>
+        <li><strong>First author</strong> at ISAS 2026, <strong>Top 5 Vietnamese teams</strong>. Paper accepted by the conference editors and under IOP review</li>
+        <li><strong>NASA Space Apps Challenge 2026</strong>, <strong>Galactic Problem Solver</strong>, team NoSleepClub, Planet X and SPHEREx challenge</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- 3 projects dataframe -->
+  <section class="cell" data-cell>
+    <div class="prompt" data-in>In&nbsp;[3]:</div>
+    <div class="input">
+<pre><code>me.projects[[<span class="s">"project"</span>, <span class="s">"result"</span>, <span class="s">"my_role"</span>]]</code></pre>
+      <button class="run" type="button" aria-label="Run cell 3"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="out-row"><div class="prompt out" data-out>Out[3]:</div><div class="output" data-output>
+      <div class="df-wrap">
+        <table>
+          <thead><tr><th></th><th>project</th><th>result</th><th>my_role</th></tr></thead>
+          <tbody>
+            <tr><th>0</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026">NoSleepClub Support Desk</a><br><a href="https://nsclub-support-desk.vercel.app">live demo</a></td><td class="res">1st Prize VNG Track, 3rd Place Overall, MLAI Hackathon 2026</td><td>Policy engine, support API, account lifecycle, request grouping</td></tr>
+            <tr><th>1</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/ISAS2026-DLCS">DLCS: BLE Indoor Location</a></td><td class="res">Top 5 Vietnamese teams, ISAS 2026; under IOP review</td><td>Team lead and first author: full algorithm, data pipeline and presentation</td></tr>
+            <tr><th>2</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/Touch-The-Sky---Nasa-space-apps-chanllenge-2026">Touch The Sky</a><br><a href="https://touch-the-sky-nasa-space-apps-chanllenge-2026.vercel.app/?lang=en#night-sky">live app</a></td><td class="res">Galactic Problem Solver, NASA Space Apps Challenge 2026</td><td>Backend: archive search, image alignment for comparison, time-series API</td></tr>
+            <tr><th>3</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/eng-major">eng-major</a><br><a href="https://eng-major.vercel.app">live app</a></td><td class="res">60 lessons across 11 modules</td><td>Solo: design, content pipeline and app</td></tr>
+            <tr><th>4</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/VietNam-equity-quant-lab">Vietnam Equity Quant Lab</a></td><td class="res">121 HOSE stocks, 2015–2026 research</td><td>Solo: data, trading simulator, walk-forward ML, dashboard</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="df-shape">5 rows × 3 columns</div>
+    </div></div>
+  </section>
+
+  <!-- 4 stack chart -->
+  <section class="cell" data-cell>
+    <div class="prompt" data-in>In&nbsp;[4]:</div>
+    <div class="input">
+<pre><code>(me.projects.explode(<span class="s">"stack"</span>)[<span class="s">"stack"</span>]
+   .value_counts()
+   .plot.barh(title=<span class="s">"Tools used across featured projects"</span>))</code></pre>
+      <button class="run" type="button" aria-label="Run cell 4"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="out-row"><div class="prompt out" data-out>Out[4]:</div><div class="output" data-output>
+      <figure>
+        <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart. Python is used in 3 of 5 projects; TypeScript, Next.js, MongoDB, scikit-learn and pandas in 2 each; Astropy and Gemini API in 1 each."></svg>
+        <figcaption>&lt;Axes: title={'center': 'Tools used across featured projects'}&gt;</figcaption>
+      </figure>
+    </div></div>
+  </section>
+
+  <!-- 5 contact -->
+  <section class="cell" data-cell>
+    <div class="prompt" data-in>In&nbsp;[5]:</div>
+    <div class="input">
+<pre><code>me.contact()</code></pre>
+      <button class="run" type="button" aria-label="Run cell 5"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="out-row"><div class="prompt out" aria-hidden="true"></div><div class="output" data-output>
+      <div class="links">
+        <a href="mailto:khoadao29082007@gmail.com">khoadao29082007@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ti%E1%BA%BFn-khoa-%C4%91%C3%A0o-61b887398/">LinkedIn</a>
+        <a href="https://github.com/Tienkhoaa2908">GitHub</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cell">
+    <div class="prompt" data-in>In&nbsp;[&nbsp;]:</div>
+    <div class="input"><pre><code><span class="c"># your idea here</span></code></pre></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // ---- chart (matplotlib-like barh) ----
+  var data=[["Python",3],["TypeScript",2],["Next.js",2],["MongoDB",2],["scikit-learn",2],["pandas",2],["Astropy",1],["Gemini API",1]];
+  var svg=document.getElementById("chart"), NS="http://www.w3.org/2000/svg";
+  var W=Math.max(320,Math.min(640,svg.parentNode.clientWidth-24));
+  svg.setAttribute("viewBox","0 0 "+W+" 300");
+  var L=118,R=W-24,T=40,rowH=29,max=3;
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;}
+  el("text",{x:(L+R)/2,y:22,"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":14,"class":"lbl"},"Tools used across featured projects");
+  var bottom=T+data.length*rowH;
+  for(var t=0;t<=max;t++){var x=L+(R-L)*t/max;
+    el("line",{x1:x,x2:x,y1:T-4,y2:bottom,"class":"grid","stroke-width":1});
+    el("text",{x:x,y:bottom+18,"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":12,"class":"mut"},String(t));}
+  data.forEach(function(d,i){var y=T+i*rowH;
+    var r=el("rect",{x:L,y:y+4,width:0,height:rowH-9,"class":"barr"});
+    r.dataset.w=(R-L)*d[1]/max;
+    el("text",{x:L-8,y:y+rowH/2+4,"text-anchor":"end","font-family":"IBM Plex Mono, monospace","font-size":15,"class":"lbl"},d[0]);});
+  el("line",{x1:L,x2:L,y1:T-4,y2:bottom,"class":"ax","stroke-width":1});
+  el("line",{x1:L,x2:R,y1:bottom,y2:bottom,"class":"ax","stroke-width":1});
+  el("text",{x:(L+R)/2,y:bottom+38,"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":12,"class":"mut"},"projects");
+  var bars=[].slice.call(svg.querySelectorAll("rect"));
+  function drawBars(){bars.forEach(function(b){b.setAttribute("width",b.dataset.w);});}
+  drawBars();
+
+  // ---- kernel simulation ----
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cells=[].slice.call(document.querySelectorAll("[data-cell]"));
+  var counter=cells.length, busy=false;
+  var kernel=document.getElementById("kernel"), kstate=document.getElementById("kstate"), runAll=document.getElementById("runAll");
+  function setBusy(b){busy=b;kernel.classList.toggle("busy",b);kstate.textContent="Python 3 (khoa) "+(b?"busy":"idle");runAll.disabled=b;
+    cells.forEach(function(c){c.querySelector(".run").disabled=b;});}
+  function wait(ms){return new Promise(function(r){setTimeout(r,reduce?0:ms);});}
+  function runCell(c){
+    var inP=c.querySelector("[data-in]"), out=c.querySelector("[data-output]"), outP=c.querySelector("[data-out]");
+    inP.innerHTML="In&nbsp;[*]:";
+    out.classList.add("hidden"); if(outP) outP.classList.add("hidden");
+    var hasChart=out.querySelector("#chart");
+    return wait(380+Math.random()*320).then(function(){
+      counter+=1;
+      inP.innerHTML="In&nbsp;["+counter+"]:";
+      if(outP) outP.textContent="Out["+counter+"]:";
+      out.classList.remove("hidden"); if(outP) outP.classList.remove("hidden");
+      if(hasChart && !reduce){bars.forEach(function(b){b.setAttribute("width",0);});
+        requestAnimationFrame(function(){bars.forEach(function(b,i){
+          b.animate([{width:"0px"},{width:b.dataset.w+"px"}],{duration:420,delay:i*45,easing:"cubic-bezier(.2,.7,.2,1)",fill:"forwards"});
+          b.setAttribute("width",b.dataset.w);});});}
+    });
+  }
+  cells.forEach(function(c){c.querySelector(".run").addEventListener("click",function(){
+    if(busy)return; setBusy(true); runCell(c).then(function(){setBusy(false);});});});
+  runAll.addEventListener("click",function(){
+    if(busy)return; setBusy(true); counter=0;
+    cells.forEach(function(c){c.querySelector("[data-in]").innerHTML="In&nbsp;[&nbsp;]:";});
+    cells.reduce(function(p,c){return p.then(function(){
+      if(!reduce) c.scrollIntoView({behavior:"smooth",block:"nearest"});
+      return runCell(c);});},Promise.resolve())
+      .then(function(){setBusy(false);});
+  });
+})();
+</script>
+</body>
+</html>
