@@ -163,6 +163,7 @@ me</code></pre>
       <ul class="awards">
         <li><strong>1st Prize, VNG Track</strong> and <strong>3rd Place Overall</strong> at MLAI Hackathon 2026, out of nearly 200 teams</li>
         <li><strong>First author</strong> at ISAS 2026, <strong>Top 5 Vietnamese teams</strong>. Paper accepted by the conference editors and under IOP review</li>
+        <li><strong>Team1 Vietnam UniHack 2026</strong>, team NoSleepClub, Kivuno on Avalanche Fuji</li>
         <li><strong>NASA Space Apps Challenge 2026</strong>, <strong>Galactic Problem Solver</strong>, team NoSleepClub, Planet X and SPHEREx challenge</li>
       </ul>
     </div></div>
@@ -183,12 +184,13 @@ me</code></pre>
             <tr><th>0</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026">NoSleepClub Support Desk</a><br><a href="https://nsclub-support-desk.vercel.app">live demo</a></td><td class="res">1st Prize VNG Track, 3rd Place Overall, MLAI Hackathon 2026</td><td>Policy engine, support API, account lifecycle, request grouping</td></tr>
             <tr><th>1</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/ISAS2026-DLCS">DLCS: BLE Indoor Location</a></td><td class="res">Top 5 Vietnamese teams, ISAS 2026; under IOP review</td><td>Team lead and first author: full algorithm, data pipeline and presentation</td></tr>
             <tr><th>2</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/Touch-The-Sky---Nasa-space-apps-chanllenge-2026">Touch The Sky</a><br><a href="https://touch-the-sky-nasa-space-apps-chanllenge-2026.vercel.app/?lang=en#night-sky">live app</a></td><td class="res">Galactic Problem Solver, NASA Space Apps Challenge 2026</td><td>Backend: archive search, image alignment for comparison, time-series API</td></tr>
-            <tr><th>3</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/eng-major">eng-major</a><br><a href="https://eng-major.vercel.app">live app</a></td><td class="res">60 lessons across 11 modules</td><td>Solo: design, content pipeline and app</td></tr>
-            <tr><th>4</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/VietNam-equity-quant-lab">Vietnam Equity Quant Lab</a></td><td class="res">121 HOSE stocks, 2015–2026 research</td><td>Solo: data, trading simulator, walk-forward ML, dashboard</td></tr>
+            <tr><th>3</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/NSC-Multi-Harness">NSC Multi-Harness (Kivuno)</a><br><a href="https://kivuno.vercel.app">website</a></td><td class="res">Team1 Vietnam UniHack 2026</td><td>Avalanche payment contracts and checkout, app update system, Claude integration</td></tr>
+            <tr><th>4</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/eng-major">eng-major</a><br><a href="https://eng-major.vercel.app">live app</a></td><td class="res">60 lessons across 11 modules</td><td>Solo: design, content pipeline and app</td></tr>
+            <tr><th>5</th><td class="proj"><a href="https://github.com/Tienkhoaa2908/VietNam-equity-quant-lab">Vietnam Equity Quant Lab</a></td><td class="res">121 HOSE stocks, 2015–2026 research</td><td>Solo: data, trading simulator, walk-forward ML, dashboard</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="df-shape">5 rows × 3 columns</div>
+      <div class="df-shape">6 rows × 3 columns</div>
     </div></div>
   </section>
 
@@ -203,7 +205,7 @@ me</code></pre>
     </div>
     <div class="out-row"><div class="prompt out" data-out>Out[4]:</div><div class="output" data-output>
       <figure>
-        <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart. Python is used in 3 of 5 projects; TypeScript, Next.js, MongoDB, scikit-learn and pandas in 2 each; Astropy and Gemini API in 1 each."></svg>
+        <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Bar chart. Python and TypeScript are each used in 3 of 6 projects; Next.js, MongoDB, scikit-learn and pandas in 2 each; Electron, Solidity and Astropy in 1 each."></svg>
         <figcaption>&lt;Axes: title={'center': 'Tools used across featured projects'}&gt;</figcaption>
       </figure>
     </div></div>
@@ -234,11 +236,11 @@ me</code></pre>
 <script>
 (function(){
   // ---- chart (matplotlib-like barh) ----
-  var data=[["Python",3],["TypeScript",2],["Next.js",2],["MongoDB",2],["scikit-learn",2],["pandas",2],["Astropy",1],["Gemini API",1]];
+  var data=[["Python",3],["TypeScript",3],["Next.js",2],["MongoDB",2],["scikit-learn",2],["pandas",2],["Electron",1],["Solidity",1],["Astropy",1]];
   var svg=document.getElementById("chart"), NS="http://www.w3.org/2000/svg";
   var W=Math.max(320,Math.min(640,svg.parentNode.clientWidth-24));
-  svg.setAttribute("viewBox","0 0 "+W+" 300");
-  var L=118,R=W-24,T=40,rowH=29,max=3;
+  svg.setAttribute("viewBox","0 0 "+W+" 340");
+  var L=118,R=W-24,T=40,rowH=27,max=3;
   function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;}
   el("text",{x:(L+R)/2,y:22,"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":14,"class":"lbl"},"Tools used across featured projects");
   var bottom=T+data.length*rowH;
